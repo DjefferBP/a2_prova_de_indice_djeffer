@@ -1,17 +1,25 @@
-# a2_prova_de_indice_djeffer
+# A2_prova_de_indice_djeffer
 
-A new Flutter project.
+Prova A2 de índice (Paraná)
 
-## Getting Started
+## Antes de começar a avaliar
 
-This project is a starting point for a Flutter application.
+Antes de começar a realmente avaliar, instalando o APK e importando o projeto veja esse README.md
 
-A few resources to get you started if this is your first Flutter project:
+ - O aplicativo contém somente os jsons que estavam localmente, então está o usuário padrão da plataforma **(operador)** e um cadastrado por mim **(djeffer)**. Para verificar senha, olhe o arquivo users.json, localizado em **assets/data/users.json**. Para realizar um cadastro de usuário novo, somente existe duas alternativas
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 1 - Cadastrar na sua base de dados, para que o aplicativo consiga acessar a API com os dados novos, assim conseguindo sempre ter os usuários atuais.
+### 2 - Abrir a pasta localmente, e editar o arquivo users.json, com um novo usuário. Depois rodando o projeto localmente ou criando um APK atualizado, para as informações novas persistirem.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# PONTOS IMPORTANTES
+- Ao fazer um cadastro de um usuário, seja na sua base de dados, ou localmente, tenha a certeza de manter a consistência de cadastro. Pois o App utiliza **TODAS AS CHAVES RELACIONADAS AO USUÁRIO**, portanto a ausência de uma sequer, **RESULTARÁ NO CRASH DO APP**.
+
+#### Segue o exemplo que deve estar cadastrado:
+
+  {
+      "username": "seu_nome",
+      "password": "sua_senha",
+      "displayName": "seu_display"
+  },
+
+  - Este é o modelo, substitua as informações de exemplo pelas suas. Display name é o nome que o aplicativo **EXIBE**, portanto, pode haver nomes como por exemplo "Pedro Henrique", e o username, é a **CHAVE PARA REALIZAR O LOGIN**.
