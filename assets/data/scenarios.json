@@ -1,0 +1,282 @@
+[
+  {
+    "id": "V01",
+    "description": "A → F sem bloqueios.",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [],
+    "expected": {
+      "route": [
+        "A",
+        "C",
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "cost": 13
+    }
+  },
+  {
+    "id": "V02",
+    "description": "A → F com a via D–E bloqueada.",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [
+      "DE"
+    ],
+    "expected": {
+      "route": [
+        "A",
+        "C",
+        "B",
+        "D",
+        "F"
+      ],
+      "cost": 14
+    }
+  },
+  {
+    "id": "V03",
+    "description": "A → F com a via B–D bloqueada (empate de custo 15; vence o desempate lexicográfico).",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [
+      "BD"
+    ],
+    "expected": {
+      "route": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "cost": 15
+    }
+  },
+  {
+    "id": "V04",
+    "description": "A → F com as vias D–F e E–F bloqueadas.",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [
+      "DF",
+      "EF"
+    ],
+    "expected": {
+      "route": null,
+      "cost": null,
+      "message": "Rota indisponível"
+    }
+  },
+  {
+    "id": "V05",
+    "description": "A → F com as vias A–B e A–C bloqueadas (origem isolada).",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [
+      "AB",
+      "AC"
+    ],
+    "expected": {
+      "route": null,
+      "cost": null,
+      "message": "Rota indisponível"
+    }
+  },
+  {
+    "id": "V06",
+    "description": "Origem igual ao destino.",
+    "origin": "A",
+    "destination": "A",
+    "blockedRoads": [],
+    "expected": {
+      "route": null,
+      "cost": null,
+      "message": "Origem e destino devem ser diferentes"
+    }
+  },
+  {
+    "id": "V07",
+    "description": "Iniciar viagem e avançar o veículo uma vez (semáforo de A está VERDE).",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [],
+    "actions": [
+      "START_TRIP",
+      "ADVANCE_VEHICLE"
+    ],
+    "expected": {
+      "state": "EM_ANDAMENTO",
+      "position": "C",
+      "traversed": [
+        "A",
+        "C"
+      ],
+      "accumulatedCost": 2,
+      "cycleCount": 0,
+      "trafficLights": {
+        "A": "VERDE",
+        "B": "AMARELO",
+        "C": "VERMELHO",
+        "D": "VERDE",
+        "E": "AMARELO",
+        "F": "VERMELHO"
+      },
+      "message": null
+    }
+  },
+  {
+    "id": "V08",
+    "description": "Avançar o veículo duas vezes: em C o semáforo está VERMELHO.",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [],
+    "actions": [
+      "START_TRIP",
+      "ADVANCE_VEHICLE",
+      "ADVANCE_VEHICLE"
+    ],
+    "expected": {
+      "state": "EM_ANDAMENTO",
+      "position": "C",
+      "traversed": [
+        "A",
+        "C"
+      ],
+      "accumulatedCost": 2,
+      "cycleCount": 0,
+      "trafficLights": {
+        "A": "VERDE",
+        "B": "AMARELO",
+        "C": "VERMELHO",
+        "D": "VERDE",
+        "E": "AMARELO",
+        "F": "VERMELHO"
+      },
+      "message": "Aguardando sinal verde em C"
+    }
+  },
+  {
+    "id": "V09",
+    "description": "Avançar, avançar ciclo e avançar de novo.",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [],
+    "actions": [
+      "START_TRIP",
+      "ADVANCE_VEHICLE",
+      "ADVANCE_CYCLE",
+      "ADVANCE_VEHICLE"
+    ],
+    "expected": {
+      "state": "EM_ANDAMENTO",
+      "position": "B",
+      "traversed": [
+        "A",
+        "C",
+        "B"
+      ],
+      "accumulatedCost": 3,
+      "cycleCount": 1,
+      "trafficLights": {
+        "A": "AMARELO",
+        "B": "VERMELHO",
+        "C": "VERDE",
+        "D": "AMARELO",
+        "E": "VERMELHO",
+        "F": "VERDE"
+      },
+      "message": null
+    }
+  },
+  {
+    "id": "V10",
+    "description": "Viagem completa A → F com o menor número de ciclos.",
+    "origin": "A",
+    "destination": "F",
+    "blockedRoads": [],
+    "actions": [
+      "START_TRIP",
+      "ADVANCE_VEHICLE",
+      "ADVANCE_CYCLE",
+      "ADVANCE_VEHICLE",
+      "ADVANCE_CYCLE",
+      "ADVANCE_VEHICLE",
+      "ADVANCE_CYCLE",
+      "ADVANCE_VEHICLE",
+      "ADVANCE_CYCLE",
+      "ADVANCE_CYCLE",
+      "ADVANCE_VEHICLE"
+    ],
+    "expected": {
+      "state": "CONCLUÍDA",
+      "position": "F",
+      "traversed": [
+        "A",
+        "C",
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "accumulatedCost": 13,
+      "cycleCount": 5,
+      "trafficLights": {
+        "A": "VERMELHO",
+        "B": "VERDE",
+        "C": "AMARELO",
+        "D": "VERMELHO",
+        "E": "VERDE",
+        "F": "AMARELO"
+      },
+      "message": null
+    },
+    "minimumCycles": 5
+  },
+  {
+    "id": "V11",
+    "description": "Concluir a viagem V10, fechar e reabrir o aplicativo.",
+    "expected": {
+      "historyFirstItem": {
+        "origin": "A",
+        "destination": "F",
+        "traversed": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "cost": 13
+      },
+      "historyCount": 1
+    }
+  },
+  {
+    "id": "V12",
+    "description": "Entrar com a API desligada (ou com /admin/mode = offline, timeout, error ou invalid).",
+    "expected": {
+      "dataSource": "LOCAL",
+      "messageOneOf": [
+        "Sem conexão com a API. Usando os dados locais.",
+        "Não foi possível conectar à API (tempo esgotado). Usando os dados locais.",
+        "A API respondeu com erro (código {code}). Usando os dados locais.",
+        "Dados da API inválidos. Usando os dados locais."
+      ],
+      "appUsable": true
+    }
+  },
+  {
+    "id": "V13",
+    "description": "Login com senha incorreta e depois com as credenciais corretas.",
+    "expected": {
+      "firstMessage": "Usuário ou senha inválidos.",
+      "keepsUsername": true,
+      "clearsPassword": true,
+      "thenOpens": "HOME"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "blockedRoadsExcluded": true,
+  "recalculateOnSelectionOrBlockChange": true,
+  "preserveOriginalCosts": true,
+  "cycleAllLightsSimultaneously": true,
+  "disableSelectionDuringTrip": true,
+  "disableBlockingDuringTrip": true,
+  "tripUsesRouteAtStart": true,
+  "cancelPreservesRoadsAndLights": true,
+  "resetPreservesHistory": true,
+  "resetRestoresInitialLights": true,
+  "historyOrder": "NEWEST_FIRST",
+  "historyOnlyCompleted": true,
+  "historyOncePerTrip": true,
+  "costBasedOnTraversedEdges": true,
+  "allowAdvanceAfterCompletion": false,
+  "persistAfterEachValidAction": true,
+  "continueOnlyInProgressOrReady": true,
+  "apiFallbackToLocal": true,
+  "confirmBeforeDestructiveActions": [
+    "logout",
+    "clearHistory",
+    "resetSimulation",
+    "cancelTrip",
+    "replaceSavedSimulation"
+  ]
+}

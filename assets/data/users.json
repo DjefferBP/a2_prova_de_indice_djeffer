@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "username": "operador",
+      "password": "Aurora@2026",
+      "displayName": "Operador"
+    },
+    {
+      "username" : "djeffer",
+      "password" : "123456",
+      "displayName": "Djeffer"
+    }
+  ],
+  "note": "Uso apenas local; não existe endpoint de usuários. A comparação diferencia maiúsculas de minúsculas. Nunca gravar a senha no aparelho."
+}

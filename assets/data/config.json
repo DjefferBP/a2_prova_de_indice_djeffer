@@ -1,0 +1,55 @@
+{
+  "defaultOrigin": "A",
+  "defaultDestination": "F",
+  "allowSameOriginDestination": false,
+  "tieBreak": "LEXICOGRAPHIC_ASC",
+  "historyLimit": 5,
+  "trafficLightCycle": [
+    "VERDE",
+    "AMARELO",
+    "VERMELHO"
+  ],
+  "initialTrafficLights": {
+    "A": "VERDE",
+    "B": "AMARELO",
+    "C": "VERMELHO",
+    "D": "VERDE",
+    "E": "AMARELO",
+    "F": "VERMELHO"
+  },
+  "manualCycle": true,
+  "cycleCounterStart": 0,
+  "movementEdgesPerAction": 1,
+  "allowedDepartureLight": "VERDE",
+  "states": [
+    "PRONTA",
+    "EM_ANDAMENTO",
+    "CONCLUÍDA",
+    "CANCELADA"
+  ],
+  "initialState": "PRONTA",
+  "api": {
+    "baseUrl": "https://smart-city-traffic-a2.onrender.com",
+    "baseUrlNote": "Servidor publicado no Render. Para um servidor local no emulador Android, use http://10.0.2.2:3000.",
+    "mainEndpoint": "/api/a2",
+    "method": "GET",
+    "timeoutMs": 5000,
+    "acceptStatus": 200,
+    "contentType": "application/json",
+    "requiredFields": [
+      "metadata",
+      "graph",
+      "config",
+      "initialState",
+      "messages",
+      "actions",
+      "rules",
+      "publicScenarios"
+    ]
+  },
+  "session": {
+    "persistSession": true,
+    "storePassword": false,
+    "caseSensitive": true
+  }
+}

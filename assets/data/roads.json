@@ -1,0 +1,65 @@
+[
+  {
+    "id": "AB",
+    "source": "A",
+    "target": "B",
+    "cost": 4,
+    "blocked": false
+  },
+  {
+    "id": "AC",
+    "source": "A",
+    "target": "C",
+    "cost": 2,
+    "blocked": false
+  },
+  {
+    "id": "BC",
+    "source": "B",
+    "target": "C",
+    "cost": 1,
+    "blocked": false
+  },
+  {
+    "id": "BD",
+    "source": "B",
+    "target": "D",
+    "cost": 5,
+    "blocked": false
+  },
+  {
+    "id": "CD",
+    "source": "C",
+    "target": "D",
+    "cost": 8,
+    "blocked": false
+  },
+  {
+    "id": "CE",
+    "source": "C",
+    "target": "E",
+    "cost": 10,
+    "blocked": false
+  },
+  {
+    "id": "DE",
+    "source": "D",
+    "target": "E",
+    "cost": 2,
+    "blocked": false
+  },
+  {
+    "id": "DF",
+    "source": "D",
+    "target": "F",
+    "cost": 6,
+    "blocked": false
+  },
+  {
+    "id": "EF",
+    "source": "E",
+    "target": "F",
+    "cost": 3,
+    "blocked": false
+  }
+]

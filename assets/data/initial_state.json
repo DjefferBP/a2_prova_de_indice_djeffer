@@ -1,0 +1,19 @@
+{
+  "origin": "A",
+  "destination": "F",
+  "cycleCount": 0,
+  "state": "PRONTA",
+  "trafficLights": {
+    "A": "VERDE",
+    "B": "AMARELO",
+    "C": "VERMELHO",
+    "D": "VERDE",
+    "E": "AMARELO",
+    "F": "VERMELHO"
+  },
+  "blockedRoads": [],
+  "trip": null,
+  "route": null,
+  "history": [],
+  "dataSource": null
+}

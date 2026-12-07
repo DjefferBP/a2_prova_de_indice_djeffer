@@ -1,0 +1,19 @@
+{
+  "login": "Entrar",
+  "logout": "Sair",
+  "retryApi": "Tentar novamente",
+  "testConnection": "Testar conexão",
+  "startSimulation": "Iniciar Simulação",
+  "continueSimulation": "Continuar Simulação",
+  "calculateRoute": "Calcular Rota",
+  "restoreRoads": "Restaurar vias",
+  "startTrip": "Iniciar Viagem",
+  "advanceCycle": "Avançar Ciclo",
+  "advanceVehicle": "Avançar Veículo",
+  "cancelTrip": "Cancelar viagem",
+  "newSimulation": "Nova Simulação",
+  "backToHome": "Voltar ao Início",
+  "clearHistory": "Limpar Histórico",
+  "resetSimulation": "Reiniciar Simulação",
+  "back": "Voltar"
+}

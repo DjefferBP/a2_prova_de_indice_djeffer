@@ -61,8 +61,20 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
+  assets:
+    - assets/images/simbolo.png
+    - assets/data/actions.json
+    - assets/data/complete.json
+    - assets/data/config.json
+    - assets/data/graph.json
+    - assets/data/initial_state.json
+    - assets/data/intersections.json
+    - assets/data/messages.json
+    - assets/data/metadata.json
+    - assets/data/roads.json
+    - assets/data/rules.json
+    - assets/data/scenarios.json
+    - assets/data/users.json
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

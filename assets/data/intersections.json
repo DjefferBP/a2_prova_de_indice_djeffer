@@ -1,0 +1,56 @@
+[
+  {
+    "id": "A",
+    "name": "Cruzamento A",
+    "trafficLight": "VERDE",
+    "position": {
+      "x": 0.15,
+      "y": 0.15
+    }
+  },
+  {
+    "id": "B",
+    "name": "Cruzamento B",
+    "trafficLight": "AMARELO",
+    "position": {
+      "x": 0.55,
+      "y": 0.12
+    }
+  },
+  {
+    "id": "C",
+    "name": "Cruzamento C",
+    "trafficLight": "VERMELHO",
+    "position": {
+      "x": 0.32,
+      "y": 0.48
+    }
+  },
+  {
+    "id": "D",
+    "name": "Cruzamento D",
+    "trafficLight": "VERDE",
+    "position": {
+      "x": 0.74,
+      "y": 0.45
+    }
+  },
+  {
+    "id": "E",
+    "name": "Cruzamento E",
+    "trafficLight": "AMARELO",
+    "position": {
+      "x": 0.48,
+      "y": 0.86
+    }
+  },
+  {
+    "id": "F",
+    "name": "Cruzamento F",
+    "trafficLight": "VERMELHO",
+    "position": {
+      "x": 0.88,
+      "y": 0.82
+    }
+  }
+]

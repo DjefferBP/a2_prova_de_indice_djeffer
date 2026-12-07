@@ -1,0 +1,13 @@
+{
+  "module": "A2",
+  "name": "Smart City Traffic",
+  "city": "Nova Aurora",
+  "version": "2.0.0",
+  "durationMinutes": 180,
+  "platform": "tablet-android-landscape",
+  "locale": "pt-BR",
+  "apiRequired": true,
+  "offlineFallback": true,
+  "source": "Prova_de_Indice_2026_Módulo_M2_A2.docx",
+  "notes": "Coordenadas esquemáticas (0 a 1). Em caso de divergência, prevalece o caderno de prova."
+}
