@@ -3,7 +3,7 @@ import 'trip_status.dart';
 class SimulationState {
   String origin;
   String destination;
-  Set<String> blockedRoads;
+  List<String> blockedRoads;
   Map<String, String> trafficLights;
   int cycleCount;
   TripStatus status;
@@ -32,28 +32,30 @@ class SimulationState {
   String? get vehicleAt => tripRoute.isEmpty ? null : tripRoute[position];
 
   Map<String, dynamic> toJson() => {
-        'origin': origin,
-        'destination': destination,
-        'blockedRoads': blockedRoads.toList(),
-        'trafficLights': trafficLights,
-        'cycleCount': cycleCount,
-        'status': status.label,
-        'tripRoute': tripRoute,
-        'position': position,
-        'traversed': traversed,
-        'accumulatedCost': accumulatedCost,
-        'tripCost': tripCost,
-        'recorded': recorded,
-      };
+    'origin': origin,
+    'destination': destination,
+    'blockedRoads': blockedRoads.toList(),
+    'trafficLights': trafficLights,
+    'cycleCount': cycleCount,
+    'status': status.label,
+    'tripRoute': tripRoute,
+    'position': position,
+    'traversed': traversed,
+    'accumulatedCost': accumulatedCost,
+    'tripCost': tripCost,
+    'recorded': recorded,
+  };
 
   factory SimulationState.fromJson(Map<String, dynamic> json) {
     return SimulationState(
       origin: json['origin'] as String,
       destination: json['destination'] as String,
-      blockedRoads:
-          (json['blockedRoads'] as List).map((e) => e as String).toSet(),
-      trafficLights: (json['trafficLights'] as Map<String, dynamic>)
-          .map((k, v) => MapEntry(k, v as String)),
+      blockedRoads: (json['blockedRoads'] as List)
+          .map((e) => e as String)
+          .toList(),
+      trafficLights: (json['trafficLights'] as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v as String),
+      ),
       cycleCount: json['cycleCount'] as int,
       status: TripStatus.fromLabel(json['status'] as String),
       tripRoute: (json['tripRoute'] as List).map((e) => e as String).toList(),
