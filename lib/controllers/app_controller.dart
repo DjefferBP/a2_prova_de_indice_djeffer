@@ -60,7 +60,11 @@ class AppController extends ChangeNotifier {
       (u) => u['username'] == username && u['password'] == password,
     );
     if (!valid) return msg('loginInvalid');
-    user = username;
+    final usuarioFinal = _users.firstWhere(
+      (u) => u["username"] == username && u["password"] == password,
+    );
+    user = usuarioFinal["displayName"];
+
     storage.saveSession(username);
     notifyListeners();
     return null;
