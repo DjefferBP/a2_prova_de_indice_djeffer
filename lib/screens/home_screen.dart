@@ -214,8 +214,14 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: controller.loadingApi
                 ? null
                 : () => controller.loadFromApi(),
-            icon: const Icon(Icons.refresh),
-            label: const Text('Tentar novamente'),
+            icon: const Icon(Icons.refresh, color: AppColors.muted),
+            style: OutlinedButton.styleFrom(
+              side: BorderSide(color: AppColors.muted, width: 1),
+            ),
+            label: const Text(
+              'Tentar novamente',
+              style: TextStyle(color: AppColors.muted),
+            ),
           ),
         ],
       ),
